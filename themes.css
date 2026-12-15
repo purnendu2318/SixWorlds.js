@@ -1,0 +1,10 @@
+:root,[data-world=obsidian]{--bg:#111415;--ink:#f5f1e8;--accent:#f6b774;--display:Georgia,serif;color-scheme:dark}
+[data-world=ivory]{--bg:#f8f1df;--ink:#38271c;--accent:#963913;--display:Georgia,serif;color-scheme:light}
+[data-world=titanium]{--bg:#f2f5fa;--ink:#141f2e;--accent:#174fbe;--display:Arial,sans-serif;color-scheme:light}
+[data-world=blueprint]{--bg:#0b2944;--ink:#e3f5ff;--accent:#82edff;--display:monospace;color-scheme:dark}
+[data-world=tokyo]{--bg:#fff9e9;--ink:#191817;--accent:#bc1731;--display:Impact,Arial,sans-serif;color-scheme:light}
+[data-world=aurora]{--bg:#1d1432;--ink:#faf3ff;--accent:#dcb4ff;--display:Georgia,serif;color-scheme:dark}
+.sixworlds{display:flex;flex-wrap:wrap;gap:.45rem}
+.sixworlds button{font:600 .875rem system-ui;min-height:44px;padding:.5rem 1rem;border:1px solid currentColor;border-radius:2rem;cursor:pointer;background:var(--bg);color:var(--ink)}
+.sixworlds button[aria-pressed=true]{color:var(--bg);background:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.sixworlds button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

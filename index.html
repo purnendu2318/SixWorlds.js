@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SixWorlds.js · Interactive theme playground</title>
+<meta name="description" content="Try six accessible native button controls for switching CSS themes with vanilla JavaScript.">
+<link rel="stylesheet" href="themes.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1100px);color:var(--ink);background:var(--bg);font:16px/1.6 system-ui}
+header,footer{display:flex;gap:1em;justify-content:space-between;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid}
+a,em,output{color:var(--accent)}h1{font:normal clamp(3.3rem,9vw,7.7rem)/.94 var(--display);letter-spacing:-.06em;margin:.65em 0 .35em}
+p{max-width:56ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:2em 0}
+article{border:1px solid;padding:20px;border-radius:14px}article b{display:block;font:3.4rem var(--display)}
+output{font:1.2rem monospace}.sixworlds{margin:24px 0}footer{border-top:1px solid;border-bottom:0}
+</style>
+<header><strong>◐ SixWorlds.js</strong><a href="https://github.com/purnendu2318/SixWorlds.js">View source ↗</a></header>
+<main><h1>One page.<br><em>Six worlds.</em></h1>
+<p>Choose a theme to change this page. Reload to test whether your browser remembers it.</p>
+<div role="group" aria-label="Choose a theme" class="sixworlds"></div>
+<output aria-live="polite"></output>
+<section aria-label="Live CSS samples"><article>01 / TYPE<b>Aa 01</b>Heading sample</article>
+<article>02 / COLOUR<b style="color:var(--accent)">● ◒ ◯</b>Accent on background</article>
+<article>03 / CONTRAST<b id="ratio"></b>Text on background</article></section></main>
+<footer><span>Native ES module · MIT</span><a href="https://github.com/purnendu2318/Beyond-Portfolio-Template">Try the portfolio template ↗</a></footer>
+<script type="module">
+import {mount} from './sixworlds.js';
+const root=document.documentElement;
+function luminance(hex){
+  const channels=hex.match(/[0-9a-f]{2}/gi).map(c=>parseInt(c,16)/255)
+    .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return channels.reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+}
+mount(root,document.querySelector('.sixworlds'),{onChange(id){
+  document.querySelector('output').textContent='data-world="'+id+'"';
+  const [lo,hi]=['--ink','--bg'].map(k=>luminance(getComputedStyle(root).getPropertyValue(k))).sort((a,b)=>a-b);
+  document.querySelector('#ratio').textContent=((hi+.05)/(lo+.05)).toFixed(1)+':1';
+}});
+</script></html>
