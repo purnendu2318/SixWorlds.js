@@ -1,5 +1,7 @@
 # SixWorlds.js
 
+![SixWorlds.js · JavaScript  /  CSS custom properties](docs/cover.svg)
+
 [Try the playground](https://purnendu2318.github.io/SixWorlds.js/) · [See a portfolio example](https://purnendu2318.github.io/Beyond-Portfolio-Template/) · [MIT](LICENSE)
 
 Add six persistent themes to a static page with two files. No build step, dependencies or account. Try the live contrast readout, then reload to check the saved selection.

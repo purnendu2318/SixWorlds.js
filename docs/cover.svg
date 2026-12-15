@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 240" width="1040" height="240">
+<rect width="1040" height="240" rx="22" fill="#102131"/>
+<g stroke="#d8afff" fill="none"><circle cx="818" cy="120" r="185" opacity=".2"/><circle cx="818" cy="120" r="156" opacity=".25"/><path d="M699 78h44v84h-44zM766 58h44v104h-44zM833 99h44v63h-44zM900 42h44v120h-44z" stroke-width="6" stroke-linejoin="round"/></g>
+<g font-family="system-ui,sans-serif"><text x="51" y="113" fill="#fff7e6" font-weight="700" font-size="74">SixWorlds.js</text><text x="55" y="176" font-size="27" fill="#d8afff">JavaScript  /  CSS custom properties</text></g></svg>
