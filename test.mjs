@@ -53,3 +53,4 @@ test('serialize only scoped hex colours',()=>{
   assert.throws(()=>themeCSS('x]{}',colors));
   assert.throws(()=>themeCSS('x',{...colors,bg:'red;'}));
 });
+import './browser.mjs';
