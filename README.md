@@ -1,10 +1,12 @@
 # SixWorlds.js
 
-![SixWorlds.js · JavaScript  /  CSS custom properties](docs/cover.svg)
+A vanilla JavaScript theme switcher with six presets, custom CSS palettes and optional local storage. Use it without a build step or dependencies.
 
-[Try the playground](https://purnendu2318.github.io/SixWorlds.js/) · [See a portfolio example](https://purnendu2318.github.io/Beyond-Portfolio-Template/) · [MIT](LICENSE)
+[**Open Theme Studio**](https://purnendu2318.github.io/SixWorlds.js/) · [Portfolio example](https://purnendu2318.github.io/Beyond-Portfolio-Template/) · [MIT](LICENSE) · [Contribute](CONTRIBUTING.md)
 
-Add six persistent themes to a static page with two files. No build step, dependencies or account. Try the live contrast readout, then reload to check the saved selection.
+[![Theme preview cycling through three built-in palettes](docs/preview.svg)](https://purnendu2318.github.io/SixWorlds.js/)
+
+Choose **Ivory**, change Accent and check the contrast readout. Download the CSS before switching presets. The studio remembers one draft when browser storage is available.
 
 ## Quick start
 
@@ -35,7 +37,8 @@ Use the Tab key and Space or Enter to activate a native button. The selected but
 | Name | Behaviour |
 | --- | --- |
 | themes | Frozen list of IDs — obsidian, ivory, titanium, blueprint, tokyo, aurora |
-| mount(root, picker, options) | Appends six buttons to an empty container. Pass a root containing the picker. |
+| mount(root, picker, options) | Appends a button for each preset and custom ID to an empty container. Pass a root containing the picker. |
+| extra | Optional array of unique lowercase IDs, such as `['citrus']`. Load matching CSS separately. |
 | key | Storage key, default sixworlds:v1. Pass null to disable storage. Use distinct keys on shared origins. |
 | initial | Fallback when storage is empty, invalid or blocked. Defaults to obsidian. An unknown initial ID throws. |
 | onChange | Called on initialization and each actual change with the active ID. |
@@ -49,13 +52,17 @@ For custom styles, target `[data-world=blueprint]` and override the variables af
 
 Run `python -m http.server 8000` and open http://localhost:8000. Run `npm test` with Node 22 or newer. No npm install required.
 
-A useful first contribution is a regression test for repeated selections and callback counts. Include a failing test for a bug and the browser version for visual issues. See [MIT](LICENSE) for reuse terms.
-
 ## Studio and npm installation
 
 Edit any preset in the playground. Reload to restore the current draft when storage is available. Switching presets replaces that draft. Download custom.css before switching. Load it after themes.css and add `extra: ['custom']` to the mount options in Quick start. To generate a different palette in JavaScript, call `themeCSS('citrus', {bg:'#141414',ink:'#ffffff',accent:'#fec060'})` and load the returned CSS. Register citrus in extra. Custom palettes inherit the root font and colour scheme.
 
-Install directly from this feature branch with `npm install github:purnendu2318/SixWorlds.js#phase1-studio`. After merging, use the default branch instead. For bundlers that support CSS imports, use the same HTML and styles as Quick start with these imports and initialization.
+Install the tested 2.0.0 source from GitHub with npm.
+
+```sh
+npm install github:purnendu2318/SixWorlds.js#6b181d6907e4c06c4b8eb85a1392cf58ca3c01ed
+```
+
+ For bundlers that support CSS imports, use the same HTML and styles as Quick start with these imports and initialization.
 
 ```js
 import 'sixworlds/themes.css';
@@ -65,3 +72,7 @@ document.querySelector('#night')?.addEventListener('click', () => picker.select(
 ```
 
 For a local install, run npm pack in the checkout and install the resulting tarball in your application. No public npm registry release is required.
+
+## Browser checks
+
+Run `npm test` with Node 22 or newer. GitHub Actions runs the browser checks in Chrome at 320 and 1200 pixels. These checks skip locally if the google-chrome command is missing. See the [contribution guide](CONTRIBUTING.md) for manual checks and [release notes](CHANGELOG.md) for changes.
