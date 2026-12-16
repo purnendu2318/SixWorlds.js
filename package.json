@@ -1,8 +1,11 @@
 {
-  "name":"sixworlds-local",
-  "private":true,
+  "name":"sixworlds",
   "type":"module",
-  "version":"1.0.0",
+  "version":"2.0.0",
+  "description":"A tiny theme picker with CSS palette export and optional persistence",
   "license":"MIT",
-  "scripts":{"test":"node --test test.mjs"}
+  "repository":"github:purnendu2318/SixWorlds.js",
+  "files":["sixworlds.js","themes.css"],
+  "exports":{".":"./sixworlds.js","./themes.css":"./themes.css"},
+  "scripts":{"test":"node --test test.mjs","prepack":"npm test"}
 }

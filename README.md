@@ -50,3 +50,18 @@ For custom styles, target `[data-world=blueprint]` and override the variables af
 Run `python -m http.server 8000` and open http://localhost:8000. Run `npm test` with Node 22 or newer. No npm install required.
 
 A useful first contribution is a regression test for repeated selections and callback counts. Include a failing test for a bug and the browser version for visual issues. See [MIT](LICENSE) for reuse terms.
+
+## Studio and npm installation
+
+Edit any preset in the playground. Reload to restore the current draft when storage is available. Switching presets replaces that draft. Download custom.css before switching. Load it after themes.css and add `extra: ['custom']` to the mount options in Quick start. To generate a different palette in JavaScript, call `themeCSS('citrus', {bg:'#141414',ink:'#ffffff',accent:'#fec060'})` and load the returned CSS. Register citrus in extra. Custom palettes inherit the root font and colour scheme.
+
+Install directly from this feature branch with `npm install github:purnendu2318/SixWorlds.js#phase1-studio`. After merging, use the default branch instead. For bundlers that support CSS imports, use the same HTML and styles as Quick start with these imports and initialization.
+
+```js
+import 'sixworlds/themes.css';
+import { mount } from 'sixworlds';
+const picker = mount(document.documentElement, document.querySelector('.sixworlds'));
+document.querySelector('#night')?.addEventListener('click', () => picker.select('obsidian'));
+```
+
+For a local install, run npm pack in the checkout and install the resulting tarball in your application. No public npm registry release is required.
