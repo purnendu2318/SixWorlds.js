@@ -53,4 +53,24 @@ test('serialize only scoped hex colours',()=>{
   assert.throws(()=>themeCSS('x]{}',colors));
   assert.throws(()=>themeCSS('x',{...colors,bg:'red;'}));
 });
+test('onChange fires only when the theme actually changes',()=>{
+  const root={dataset:{}};
+  const picker={children:[],append(b){this.children.push(b)},ownerDocument:{
+    createElement:()=>({dataset:{},setAttribute(k,v){this[k]=v},
+      addEventListener(k,v){this[k]=v},removeEventListener(k){delete this[k]},
+      remove(){picker.children.splice(picker.children.indexOf(this),1)}})
+  }};
+  const calls=[];
+  const api=mount(root,picker,{key:null,onChange:id=>calls.push(id)});
+  assert.deepEqual(calls,['obsidian']);
+  const current=picker.children.find(b=>b.dataset.theme===api.current);
+  current.click({currentTarget:current});
+  assert.deepEqual(calls,['obsidian']);
+  assert.equal(api.select('tokyo'),true);
+  assert.deepEqual(calls,['obsidian','tokyo']);
+  api.destroy();
+  assert.equal(api.select('ivory'),false);
+  assert.deepEqual(calls,['obsidian','tokyo']);
+});
+
 import './browser.mjs';
