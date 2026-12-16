@@ -1,13 +1,15 @@
 export const themes = Object.freeze(['obsidian','ivory','titanium','blueprint','tokyo','aurora']);
 
 /** Render native toggle buttons in a dedicated empty picker. */
-export function mount(root, picker, {key='sixworlds:v1', initial='obsidian', onChange}={}) {
-  if (!themes.includes(initial)) throw new RangeError('Unknown initial theme');
+export function mount(root, picker, {key='sixworlds:v1', initial='obsidian', onChange, extra=[]}={}) {
+  const choices = [...themes,...extra];
+  if (new Set(choices).size !== choices.length || extra.some(id=>typeof id !== 'string' || !/^[a-z][a-z0-9-]{0,39}$/.test(id))) throw new RangeError('Invalid or duplicate theme');
+  if (!choices.includes(initial)) throw new RangeError('Unknown initial theme');
   if (picker.children.length) throw new Error('Use an empty theme picker');
   const buttons = new Map();
   let current, disposed = false;
   function select(id) {
-    if (disposed || !themes.includes(id) || current === id) return false;
+    if (disposed || !choices.includes(id) || current === id) return false;
     current = id;
     root.dataset.world = id;
     buttons.forEach((button, name) => button.setAttribute('aria-pressed', String(id === name)));
@@ -18,7 +20,7 @@ export function mount(root, picker, {key='sixworlds:v1', initial='obsidian', onC
     return true;
   }
   function choose(event) { select(event.currentTarget.dataset.theme); }
-  for (const id of themes) {
+  for (const id of choices) {
     const button = picker.ownerDocument.createElement('button');
     button.type = 'button';
     button.dataset.theme = id;
@@ -31,7 +33,7 @@ export function mount(root, picker, {key='sixworlds:v1', initial='obsidian', onC
   if (key) {
     try { saved = localStorage.getItem(key); } catch { /* use initial */ }
   }
-  select(themes.includes(saved) ? saved : initial);
+  select(choices.includes(saved) ? saved : initial);
   return {
     select,
     get current() { return current; },
@@ -44,4 +46,15 @@ export function mount(root, picker, {key='sixworlds:v1', initial='obsidian', onC
       buttons.clear();
     }
   };
+}
+
+/** Produce a scoped stylesheet without injecting arbitrary selectors or values. */
+export function themeCSS(id, colors) {
+  if (!/^[a-z][a-z0-9-]{0,39}$/.test(id) || typeof id !== 'string') throw new RangeError('Use a lowercase theme ID');
+  const rules = ['bg','ink','accent'].map(key => {
+    const value = colors[key];
+    if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw new RangeError('Invalid '+key);
+    return '  --'+key+': '+value+';';
+  });
+  return '[data-world="'+id+'"] {\n'+rules.join('\n')+'\n}\n';
 }

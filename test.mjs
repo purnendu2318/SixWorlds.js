@@ -34,9 +34,23 @@ for(const saved of ['blueprint','old-theme',null,'blocked']) {
       const fresh=mount(root,picker,{key:null,initial:'ivory'});
       assert.equal(fresh.current,'ivory');
       assert.equal(themes.length,6);
+      fresh.destroy();
+      const custom=mount(root,picker,{key:null,extra:["citrus"],initial:"citrus"});
+      assert.equal(custom.current,"citrus");
+      assert.equal(picker.children.length,7);
+      custom.destroy();
     } finally {
       if(previous) Object.defineProperty(globalThis,'localStorage',previous);
       else delete globalThis.localStorage;
     }
   });
 }
+
+import {themeCSS} from './sixworlds.js';
+test('serialize only scoped hex colours',()=>{
+  const colors={ink:'#ffffff',bg:'#101010',accent:'#ff8800'};
+  assert.match(themeCSS('citrus',colors),/--accent: #ff8800;/);
+  assert.throws(()=>themeCSS('x]{}',colors));
+  assert.throws(()=>themeCSS('x',{...colors,bg:'red;'}));
+});
+import './browser.mjs';
